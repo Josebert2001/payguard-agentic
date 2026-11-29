@@ -79,3 +79,7 @@ The site is static: GitHub Pages, Netlify or any host works. `_headers` (Netlify
 - The LLM provider must allow CORS. The network file, including its instructions, is public.
 
 Built by Sunday Robert (Josebert, JRsolvy), University of Uyo. MIT licence.
+
+## Partner demo
+
+[Uyo Market](../uyo-market) is a demo marketplace that is also an agentic website. Its assistant calls this network, after a consent card, before a buyer pays. `tools/e2e_two_sites.py` runs both sites in Chrome with a scripted LLM: the market's agent calls PayGuard's network, which runs `check_account` through PayGuard's bridge and returns the verdict.
