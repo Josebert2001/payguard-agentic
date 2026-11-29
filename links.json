@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "payguard_account_check": {}
+  }
+}

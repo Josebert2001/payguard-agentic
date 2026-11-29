@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayGuard Account Check · check before you transfer</title>
+  <meta name="description" content="Check a Nigerian bank account number or a seller's message for scam signs before you send money. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><span class="shield" aria-hidden="true">🛡️</span> PayGuard</p>
+      <h1>Check the account before you transfer.</h1>
+      <p class="lede">Type the account number a seller, agent or "customer care" gave you. PayGuard checks it against community scam reports and reads their message for the tricks scammers use in Nigeria.</p>
+      <p class="stats"><strong id="stat-accounts">0</strong> reported accounts · <strong id="stat-reports">0</strong> reports</p>
+      <p class="demo" id="demo-notice"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="check" aria-labelledby="check-heading" class="card">
+      <h2 id="check-heading">1. Check an account number</h2>
+      <form id="check-form" novalidate>
+        <label for="check-account">Account number (10 digits)</label>
+        <input id="check-account" name="accountNumber" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="e.g. 0000012345">
+        <label for="check-bank">Bank</label>
+        <select id="check-bank" name="bank"></select>
+        <button type="submit">Check account</button>
+        <p id="check-error" class="error" role="alert"></p>
+      </form>
+      <div id="check-result" class="result" aria-live="polite" hidden></div>
+      <p class="small" id="no-reports-note">No reports does not mean an account is safe. New scam accounts have no reports yet.</p>
+    </section>
+
+    <section id="scan" aria-labelledby="scan-heading" class="card">
+      <h2 id="scan-heading">2. Scan the seller's message</h2>
+      <form id="scan-form" novalidate>
+        <label for="scan-text">Paste the chat or SMS (English or Pidgin)</label>
+        <textarea id="scan-text" name="message" rows="5" maxlength="4000" placeholder="Oga pay first, only 2 left. Account name na my brother, no mind am. 0000012345 OPay"></textarea>
+        <button type="submit">Scan message</button>
+        <p id="scan-error" class="error" role="alert"></p>
+      </form>
+      <div id="scan-result" class="result" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="report" aria-labelledby="report-heading" class="card">
+      <h2 id="report-heading">3. Report a scam account</h2>
+      <p class="small">Don't put your name, phone number or anyone's personal details in the description.</p>
+      <form id="report-form" novalidate>
+        <label for="report-bank">Bank of the account you paid</label>
+        <select id="report-bank" name="bank" required></select>
+        <label for="report-account">Account number</label>
+        <input id="report-account" name="accountNumber" inputmode="numeric" autocomplete="off" maxlength="14" required>
+        <label for="report-category">What kind of scam?</label>
+        <select id="report-category" name="category" required></select>
+        <label for="report-amount">Amount lost in naira (optional)</label>
+        <input id="report-amount" name="amountNaira" type="number" min="0" step="1">
+        <label for="report-date">When did it happen? (optional)</label>
+        <input id="report-date" name="happenedOn" type="date">
+        <label for="report-description">What happened?</label>
+        <textarea id="report-description" name="description" rows="4" required></textarea>
+        <button type="submit">Submit report</button>
+        <p id="report-error" class="error" role="alert"></p>
+      </form>
+      <p id="report-receipt" class="receipt" tabindex="-1" role="status"></p>
+      <h3>Your reports</h3>
+      <p id="your-reports-empty" class="small">You have not reported anything yet.</p>
+      <ul id="your-reports"></ul>
+    </section>
+
+    <section id="flags" aria-labelledby="flags-heading" class="card">
+      <h2 id="flags-heading">Red flags PayGuard looks for</h2>
+      <ul id="flag-list" class="flags"></ul>
+    </section>
+
+    <section id="help" aria-labelledby="help-heading" class="card">
+      <h2 id="help-heading">If you have already paid a scammer</h2>
+      <ol id="help-steps"></ol>
+      <ul id="help-links"></ul>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PayGuard</h2>
+      <p>Ask in plain English or Pidgin: the assistant checks account numbers, scans a seller's message, explains the red flags and can file a report for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>PayGuard Account Check is an <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic website</a>: other agent websites, such as marketplaces, can ask it to check an account before their visitor pays. Built by Sunday Robert (JRsolvy), Uyo. Engine ported from <a href="https://github.com/Josebert2001/payguard">PayGuard</a>.</p>
+  </footer>
+</body>
+</html>

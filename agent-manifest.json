@@ -1,0 +1,83 @@
+{
+  "brand": "PayGuard Assistant",
+  "networks": [
+    {
+      "name": "payguard_account_check",
+      "front_man": "payguard_assistant",
+      "hocon": "./payguard_account_check.network.json",
+      "description": "Check an account number or a seller's message for scam signs before you transfer. Add your AI key in the settings below to start.",
+      "tags": [
+        "agentified-website",
+        "fraud-prevention",
+        "nigeria",
+        "payments"
+      ],
+      "sample_queries": [
+        "Is it safe to pay OPay account 0000012345?",
+        "A seller sent me this: 'Pay first, only 2 left. Account name na my brother, no mind am. 0000012345.' Is it a scam?",
+        "Check 0000445566 and show it on the page",
+        "Report Moniepoint account 0000445566: a fake job asked me for a 15000 naira registration fee",
+        "Can you get my money back from the scammer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "payguard_account_check",
+    "front_man": "payguard_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "payguard_account_check",
+        "front_man": "payguard_assistant",
+        "aliases": [
+          "payguard_account_check",
+          "payguard_assistant"
+        ],
+        "url": "payguard_account_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "check_account",
+      "scan_message",
+      "show_check",
+      "submit_report"
+    ]
+  }
+}

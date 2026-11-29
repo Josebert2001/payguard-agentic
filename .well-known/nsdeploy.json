@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "payguard_account_check",
+      "front_man": "payguard_assistant",
+      "aliases": [
+        "payguard_account_check",
+        "payguard_assistant"
+      ],
+      "url": "payguard_account_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
